@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ECUACIÓNATE: aprende, practica y juega con ecuaciones de primer grado. Acceso libre y gratuito.">
+<title>ECUACIÓNATE | Matemáticas para todos</title>
+<style>
+:root{--ink:#24264b;--muted:#68708c;--purple:#7057e8;--pink:#ff70ad;--cyan:#4bc9dc;--yellow:#ffda68;--green:#31b98a;--bg:#f6f5ff;--line:#e9e7f7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f8f6ff,#effcff);font-family:Inter,ui-rounded,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}
+header{background:linear-gradient(115deg,#6d56e8,#9d63e4 58%,#f276ae);color:white;padding:18px max(4vw,18px) 30px}.wrap{max-width:1080px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:950;font-size:1.3rem;letter-spacing:.5px}.logo span{color:var(--yellow)}.free{border:1px solid #ffffff80;border-radius:99px;padding:7px 12px;font-size:.8rem;font-weight:800}.hero{display:grid;grid-template-columns:1.5fr .7fr;align-items:center;gap:20px;padding:35px 0 5px}.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.02;margin:0 0 12px}.hero p{max-width:600px;color:#f3edff;line-height:1.6;font-size:1.05rem}.hero-art{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:950;text-align:center;background:#ffffff20;border:1px solid #ffffff55;border-radius:25px;padding:27px 12px;transform:rotate(2deg)}.hero-art small{display:block;font-size:.85rem;margin-top:8px}
+main{max-width:1080px;margin:22px auto;padding:0 18px 45px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button,.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:850;cursor:pointer}.tabs button{background:white;color:var(--muted);box-shadow:0 3px 12px #34346c0c}.tabs button.active{background:var(--ink);color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 8px 25px #302c690a}.card h2,.card h3{margin:0 0 10px}.card p{color:var(--muted);line-height:1.55}.eyebrow{display:inline-block;background:#f0edff;color:#6450d1;border-radius:99px;padding:5px 10px;font-size:.75rem;font-weight:900;letter-spacing:.5px;margin-bottom:12px}.equation{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:950;text-align:center;background:#f3f0ff;color:#5944c6;border-radius:16px;padding:18px;margin:14px 0}.step{display:flex;gap:12px;margin:13px 0;align-items:flex-start}.number{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#ffedb8;display:grid;place-items:center;font-weight:900}.step p{margin:2px 0}.btn{background:var(--purple);color:white}.btn.pink{background:var(--pink)}.btn.soft{background:#eeecff;color:#5847bd}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{border:2px solid var(--line);background:#fbfaff;color:var(--ink);padding:14px;border-radius:13px;font-weight:850;cursor:pointer}.option:hover{border-color:#b7aafa}.option:disabled{cursor:default}.option.right{background:#e9fff6;border-color:var(--green)}.option.wrong{background:#fff0f4;border-color:var(--pink)}.feedback{display:none;padding:13px;border-radius:13px;margin-top:13px;line-height:1.5;font-weight:700}.feedback.show{display:block}.feedback.good{background:#e8fff5;color:#147650}.feedback.bad{background:#fff0f4;color:#a7355c}.progress{height:10px;border-radius:20px;background:#eceaf8;overflow:hidden;margin:12px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s}.stat{background:#fff7dc;border-radius:15px;padding:14px;text-align:center}.stat strong{display:block;font-size:1.8rem}.muted{color:var(--muted)}.teacher-note{border-left:4px solid var(--cyan);background:#f0fbff;padding:13px 15px;border-radius:9px;color:#3e5870;line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:.82rem;padding:25px 0 5px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:25px}.hero-art{max-width:300px;margin:auto;width:100%}.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.tabs button{flex:1;min-width:28%;padding:10px 7px;font-size:.83rem}.top{align-items:flex-start}.free{font-size:.72rem}}
+@media print{header,.tabs,.footer,.no-print{display:none!important}body{background:white}.panel{display:none!important}#teacher.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="logo">✦ ECUACIÓN<span>ATE</span></div><div class="free">🌎 ACCESO LIBRE Y GRATUITO</div></div>
+ <div class="hero"><div><h1>¡Las ecuaciones<br>son un juego! 🎯</h1><p>Aprende a despejar la incógnita, practica paso a paso y conviértete en una estrella del álgebra. Entra y comienza: no necesitas cuenta ni contraseña.</p></div><div class="hero-art">2x + 3 = 11<small>¿Cuánto vale x? ¡Descúbrelo!</small></div></div>
+</div></header>
+<main>
+ <nav class="tabs" aria-label="Secciones de la aplicación">
+  <button class="active" data-tab="home">🏠 Inicio</button><button data-tab="learn">📚 Aprende</button><button data-tab="guided">🧩 Ejemplo</button><button data-tab="practice">⚡ Practica</button><button data-tab="teacher">👩‍🏫 Docente</button>
+ </nav>
+ <section id="home" class="panel active">
+  <div class="grid">
+   <article class="card"><span class="eyebrow">BIENVENIDO/A</span><h2>Tu aventura algebraica comienza aquí</h2><p>Una ecuación de primer grado es una igualdad matemática en la que la incógnita tiene exponente 1. Resolverla es encontrar el valor que hace verdadera la igualdad.</p><div class="equation">x + 5 = 12</div><p>En este caso, x = 7 porque 7 + 5 = 12.</p><button class="btn" onclick="showTab('learn')">Empezar a aprender →</button></article>
+   <article class="card"><span class="eyebrow">APRENDE A TU RITMO</span><h2>¿Cómo se usa ECUACIÓNATE?</h2><div class="step"><span class="number">1</span><p><b>Aprende</b><br><span class="muted">Revisa conceptos y operaciones inversas.</span></p></div><div class="step"><span class="number">2</span><p><b>Observa</b><br><span class="muted">Sigue un ejemplo resuelto paso a paso.</span></p></div><div class="step"><span class="number">3</span><p><b>Practica</b><br><span class="muted">Responde preguntas y recibe pistas.</span></p></div><div class="teacher-note">🔒 No pedimos datos personales ni guardamos resultados individuales. Al salir o recargar, el marcador de la sesión se reinicia.</div></article>
+  </div>
+ </section>
+ <section id="learn" class="panel">
+  <div class="grid">
+   <article class="card"><span class="eyebrow">CONCEPTO</span><h2>¿Qué es una ecuación?</h2><p>Es una igualdad entre dos expresiones que contiene una cantidad desconocida llamada <b>incógnita</b>. Una ecuación de primer grado tiene la incógnita elevada a la potencia 1.</p><div class="equation">x + 4 = 9</div><p>La solución es x = 5, porque 5 + 4 = 9.</p></article>
+   <article class="card"><span class="eyebrow">ELEMENTOS</span><h2>Identifica sus partes</h2><div class="equation">3x + 2 = 14</div><p><b>3x:</b> término con incógnita.</p><p><b>2 y 14:</b> términos independientes.</p><p><b>=:</b> signo de igualdad.</p><p><b>x:</b> incógnita o valor desconocido.</p></article>
+   <article class="card"><span class="eyebrow">REGLA DE ORO</span><h2>Conserva el equilibrio ⚖️</h2><p>Lo que haces en un lado de la igualdad debes hacerlo también en el otro. Así se mantiene la igualdad.</p><div class="equation">x + 6 = 10<br><small style="font-size:1.15rem">−6 &nbsp;&nbsp;&nbsp;&nbsp; −6</small><hr style="border:0;border-top:2px dashed #c9c0ff">x = 4</div></article>
+   <article class="card"><span class="eyebrow">OPERACIONES INVERSAS</span><h2>Usa la operación contraria</h2><p>➕ Suma ↔ Resta</p><p>✖️ Multiplicación ↔ División</p><p>Ejemplo: si 4x = 20, dividimos ambos lados entre 4 y obtenemos x = 5.</p></article>
+  </div>
+ </section>
+ <section id="guided" class="panel">
+  <article class="card"><span class="eyebrow">EJEMPLO RESUELTO</span><h2>Resolvamos 2x + 3 = 11</h2><div class="equation">2x + 3 = 11</div>
+   <div class="step"><span class="number">1</span><p><b>Restamos 3 en ambos lados.</b><br>2x + 3 − 3 = 11 − 3<br><b>2x = 8</b></p></div>
+   <div class="step"><span class="number">2</span><p><b>Dividimos ambos lados entre 2.</b><br>2x ÷ 2 = 8 ÷ 2<br><b>x = 4</b></p></div>
+   <div class="step"><span class="number">3</span><p><b>Comprobamos.</b><br>2(4) + 3 = 11 → 8 + 3 = 11 ✓</p></div>
+   <div class="feedback good show">¡Lo lograste! La solución es x = 4. Comprueba siempre reemplazando la incógnita.</div>
+  </article>
+  <article class="card" style="margin-top:15px"><h3>Tu turno: comprueba x + 7 = 15</h3><p>Escribe el valor que crees que tiene x.</p><div class="row"><input id="ownAnswer" type="number" placeholder="Valor de x"><button class="btn" onclick="checkOwn()">Comprobar</button></div><div id="ownFeedback" class="feedback"></div></article>
+ </section>
+ <section id="practice" class="panel">
+  <article class="card"><div class="row" style="justify-content:space-between"><span class="eyebrow">RETO DE PRÁCTICA</span><b>⭐ <span id="points">0</span> puntos en esta sesión</b></div><h2 id="qTitle">Pregunta 1 de 6</h2><p>Resuelve la ecuación y selecciona el valor de x:</p><div class="progress"><div id="qProgress"></div></div><div class="equation" id="qEquation">x + 5 = 12</div><div class="options" id="options"></div><div id="qFeedback" class="feedback"></div><div class="row no-print" style="margin-top:15px"><button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Siguiente →</button><button class="btn soft" onclick="restartQuiz()">Reiniciar práctica</button></div></article>
+ </section>
+ <section id="teacher" class="panel">
+  <div class="grid">
+   <article class="card"><span class="eyebrow">ESPACIO DOCENTE</span><h2>Recursos para orientar la clase 👩‍🏫</h2><p>Esta sección ofrece material de apoyo para preparar y acompañar la enseñanza. No requiere cuenta ni recopila datos de estudiantes.</p><h3>Objetivo de aprendizaje</h3><p>Resolver ecuaciones de primer grado con una incógnita aplicando propiedades de la igualdad y operaciones inversas, y comprobar las soluciones obtenidas.</p><h3>Sugerencia didáctica</h3><p>Inicia con una balanza o una igualdad sencilla. Pide al grupo que explique por qué se aplica la misma operación a ambos miembros.</p></article>
+   <article class="card"><span class="eyebrow">GUÍA RÁPIDA</span><h2>Secuencia sugerida</h2><div class="step"><span class="number">1</span><p><b>Exploración · 5 min</b><br>Identificar incógnita, términos y signo igual.</p></div><div class="step"><span class="number">2</span><p><b>Modelación · 10 min</b><br>Resolver en el tablero una ecuación sencilla.</p></div><div class="step"><span class="number">3</span><p><b>Práctica · 10 min</b><br>Resolver individualmente los ejercicios de ECUACIÓNATE.</p></div><div class="step"><span class="number">4</span><p><b>Cierre · 5 min</b><br>Comprobar respuestas y explicar errores frecuentes.</p></div><button class="btn soft no-print" onclick="window.print()">🖨️ Imprimir guía docente</button></article>
+  </div>
+  <article class="card" style="margin-top:15px"><h3>Importante: privacidad y seguimiento</h3><p>ECUACIÓNATE funciona como recurso abierto de práctica. No tiene cuentas, contraseñas, listas de curso ni registro de calificaciones individuales. El puntaje solo aparece durante la sesión actual en el navegador. Si necesitas evaluar formalmente, puedes pedir al estudiante que registre su resultado en la actividad o instrumento de evaluación que utilices en clase.</p></article>
+ </section>
+ <div class="footer">ECUACIÓNATE · Recurso educativo gratuito y de acceso público 🌎<br>No solicita registro · No recopila datos personales · No guarda resultados individuales</div>
+</main>
+<script>
+const nav=document.querySelectorAll('.tabs button');
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function checkOwn(){const val=document.getElementById('ownAnswer').value, f=document.getElementById('ownFeedback');f.className='feedback show '+(val!==''&&Number(val)===8?'good':'bad');f.textContent=val!==''&&Number(val)===8?'¡Correcto! 8 + 7 = 15. 🎉':'Pista: ¿qué número más 7 da 15? Inténtalo de nuevo.';}
+const questions=[
+ {eq:'x + 5 = 12',opts:['5','7','12','17'],a:'7',why:'Restamos 5 a ambos lados: x = 12 − 5 = 7.'},
+ {eq:'x − 4 = 9',opts:['5','11','13','36'],a:'13',why:'Sumamos 4 a ambos lados: x = 9 + 4 = 13.'},
+ {eq:'3x = 18',opts:['3','6','15','21'],a:'6',why:'Dividimos ambos lados entre 3: x = 18 ÷ 3 = 6.'},
+ {eq:'x ÷ 5 = 4',opts:['0.8','9','20','25'],a:'20',why:'Multiplicamos ambos lados por 5: x = 4 × 5 = 20.'},
+ {eq:'2x + 3 = 15',opts:['5','6','9','12'],a:'6',why:'Restamos 3: 2x = 12. Dividimos entre 2: x = 6.'},
+ {eq:'4x − 8 = 12',opts:['1','4','5','8'],a:'5',why:'Sumamos 8: 4x = 20. Dividimos entre 4: x = 5.'}
+];
+let index=0,points=0,correct=0,answered=false,finished=false;
+function renderQuestion(){finished=false;answered=false;const q=questions[index];document.getElementById('qTitle').textContent='Pregunta '+(index+1)+' de '+questions.length;document.getElementById('qEquation').textContent=q.eq;document.getElementById('qProgress').style.width=(index/questions.length*100)+'%';document.getElementById('qFeedback').className='feedback';document.getElementById('nextBtn').disabled=true;document.getElementById('nextBtn').textContent='Siguiente →';const box=document.getElementById('options');box.innerHTML='';q.opts.forEach(o=>{const b=document.createElement('button');b.className='option';b.textContent='x = '+o;b.onclick=()=>choose(o,b);box.appendChild(b)});}
+function choose(o,el){if(answered)return;answered=true;const q=questions[index],ok=o===q.a;document.querySelectorAll('.option').forEach(b=>{b.disabled=true;if(b.textContent==='x = '+q.a)b.classList.add('right')});if(!ok)el.classList.add('wrong');const f=document.getElementById('qFeedback');f.className='feedback show '+(ok?'good':'bad');f.textContent=(ok?'¡Excelente! +10 puntos. ':'Buen intento. ')+q.why;if(ok){points+=10;correct++;}document.getElementById('points').textContent=points;document.getElementById('nextBtn').disabled=false;document.getElementById('nextBtn').textContent=index===questions.length-1?'Ver resultado →':'Siguiente →';}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion();return;}finished=true;document.getElementById('qTitle').textContent='¡Terminaste el reto! 🎉';document.getElementById('qEquation').textContent=correct+' / '+questions.length+' respuestas correctas';document.getElementById('qProgress').style.width='100%';document.getElementById('options').innerHTML='';const f=document.getElementById('qFeedback');f.className='feedback show good';f.textContent='Obtuviste '+points+' puntos en esta sesión. Este resultado no se guarda al salir o recargar la página.';document.getElementById('nextBtn').disabled=true;}
+function restartQuiz(){index=0;points=0;correct=0;document.getElementById('points').textContent='0';renderQuestion();}
+renderQuestion();
+</script>
+</body>
+</html>

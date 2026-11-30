@@ -1,2 +1,2 @@
 # ecuacionate
-Ecuaciones de primer grado
+Aplicación educativa para aprender ecuaciones de primer grado.
